@@ -1,0 +1,289 @@
+/* --- PALETA DE COLORES PERSONALIZADA --- */
+:root {
+    /* Identidad Visual */
+    --color-rojo-glaseado: #BF360C;    /* CTA / Primario */
+    --color-hierro: #1D1D1D;           /* Fondo Principal */
+    --color-fuego-ambar: #FFAB00;      /* Acentos / Brillos */
+    --color-costilla: #4E342E;         /* Fondo Secundario / Footer */
+    --color-sal: #F5F5F5;              /* Texto Principal */
+    
+    /* Variaciones para UI */
+    --color-hierro-light: #252525;     /* Variación sutil para inputs o tarjetas */
+    --color-texto-muted: #BDBDBD;      /* Texto secundario (Gris suave) */
+
+    /* Fuentes */
+    --font-title: 'Oswald', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --font-script: 'Yellowtail', cursive;
+    
+    /* Configuración */
+    --container-width: 1200px;
+    --nav-height: 80px;
+    --border-radius: 8px;
+}
+
+/* --- RESET & BASICS --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--color-hierro); /* Fondo Hierro Fundido */
+    color: var(--color-sal);               /* Texto Sal de Mar */
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; transition: 0.3s ease; }
+ul { list-style: none; }
+
+/* --- UTILIDADES --- */
+.container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
+.text-script { font-family: var(--font-script); font-weight: 400; }
+.text-ember { color: var(--color-fuego-ambar); }
+.text-center { text-align: center; }
+.mb-4 { margin-bottom: 1.5rem; }
+.mb-5 { margin-bottom: 3rem; }
+.mt-5 { margin-top: 3rem; }
+.text-xl { font-size: 1.5rem; }
+
+/* Tipografía */
+h1, h2, h3, .logo {
+    font-family: var(--font-title);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-sal);
+}
+
+.section-title {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* Subrayado con el Rojo Glaseado */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 4px;
+    background: var(--color-rojo-glaseado);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* --- BOTONES --- */
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    font-family: var(--font-title);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Botón Primario: Rojo Glaseado */
+.btn-glaze {
+    background-color: var(--color-rojo-glaseado);
+    color: var(--color-sal);
+    border: 2px solid var(--color-rojo-glaseado);
+    box-shadow: 0 4px 15px rgba(191, 54, 12, 0.3); /* Sombra roja sutil */
+}
+
+.btn-glaze:hover {
+    background-color: transparent;
+    color: var(--color-fuego-ambar); /* Al hover, el texto se enciende */
+    border-color: var(--color-fuego-ambar);
+    box-shadow: 0 0 20px rgba(255, 171, 0, 0.4); /* Resplandor Ámbar */
+}
+
+/* Botón Borde: Sal de Mar */
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--color-sal);
+    color: var(--color-sal);
+}
+
+.btn-outline:hover {
+    border-color: var(--color-rojo-glaseado);
+    color: var(--color-rojo-glaseado);
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    height: var(--nav-height);
+    background: rgba(29, 29, 29, 0.95); /* Hierro con transparencia */
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0; width: 100%; z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-container { display: flex; justify-content: space-between; align-items: center; height: 100%; }
+
+.logo { font-size: 1.8rem; font-weight: 700; }
+
+.nav-menu { display: flex; align-items: center; gap: 30px; }
+.nav-link { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.nav-link:hover { color: var(--color-fuego-ambar); }
+
+/* Hamburguesa móvil */
+.mobile-toggle { display: none; background: none; border: none; cursor: pointer; }
+.bar { display: block; width: 25px; height: 3px; margin: 5px auto; background-color: var(--color-sal); transition: 0.3s; }
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    /* Usar una imagen oscura de fondo */
+    background-image: url('https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=1600&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+}
+
+.overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    /* Gradiente Hierro -> Transparente */
+    background: linear-gradient(to bottom, rgba(29,29,29,0.7), rgba(29,29,29,0.95));
+}
+
+.hero-content { position: relative; z-index: 2; padding-top: var(--nav-height); }
+
+.hero-subtitle { font-size: 2rem; transform: rotate(-3deg); display: inline-block; margin-bottom: 15px; }
+.hero-title { font-size: 4.5rem; line-height: 1.1; margin-bottom: 25px; }
+
+/* Efecto de texto encendido (Ámbar) */
+.ember-glow {
+    color: var(--color-fuego-ambar);
+    text-shadow: 0 0 20px rgba(255, 171, 0, 0.6);
+}
+
+.hero-desc { font-size: 1.2rem; color: var(--color-texto-muted); max-width: 600px; margin: 0 auto 35px; }
+.hero-btns { display: flex; gap: 20px; justify-content: center; }
+
+/* --- SECCIONES --- */
+.section { padding: 90px 0; }
+
+/* Fondo alternativo para separar secciones visualmente */
+.bg-darker { background-color: #151515; } 
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+.vibe-list li {
+    margin-bottom: 15px;
+    padding-left: 20px;
+    border-left: 3px solid var(--color-fuego-ambar); /* Línea ámbar */
+    font-size: 1.1rem;
+    color: var(--color-texto-muted);
+}
+.vibe-list strong { color: var(--color-sal); }
+
+.img-wrapper {
+    position: relative;
+}
+/* Marco sutil color Costilla para fotos */
+.img-wrapper img {
+    border: 1px solid var(--color-costilla);
+    box-shadow: 15px 15px 0 var(--color-costilla);
+    border-radius: var(--border-radius);
+}
+
+/* --- MENU CARDS --- */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+.menu-item {
+    background-color: var(--color-costilla); /* Fondo Tarjeta: Costilla Ahumada */
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover { transform: translateY(-8px); }
+
+.menu-img-container { height: 220px; position: relative; overflow: hidden; }
+.menu-img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+.menu-item:hover img { transform: scale(1.1); }
+
+/* Etiqueta de Precio: Ámbar */
+.price-tag {
+    position: absolute; top: 15px; right: 15px;
+    background: var(--color-fuego-ambar);
+    color: var(--color-hierro); /* Texto oscuro sobre fondo ámbar */
+    padding: 6px 12px;
+    font-weight: 700;
+    font-family: var(--font-title);
+    border-radius: 4px;
+}
+
+.menu-info { padding: 25px; }
+.menu-info h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.menu-info p { font-size: 0.95rem; color: #D7CCC8; /* Un tono gris/tierra claro para leer sobre marrón */ margin-bottom: 20px; }
+
+.btn-link {
+    background: none; border: none;
+    color: var(--color-fuego-ambar);
+    font-weight: 700; text-transform: uppercase; cursor: pointer;
+    font-family: var(--font-title); letter-spacing: 1px;
+}
+.btn-link:hover { color: var(--color-sal); text-decoration: underline; }
+
+/* --- CTA SECTION --- */
+.cta-section {
+    /* Gradiente Hierro a Costilla */
+    background: linear-gradient(135deg, var(--color-hierro) 0%, var(--color-costilla) 100%);
+    padding: 100px 0;
+    border-top: 2px solid var(--color-rojo-glaseado);
+}
+
+@keyframes pulse-ember {
+    0% { box-shadow: 0 0 0 0 rgba(255, 171, 0, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 171, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 171, 0, 0); }
+}
+.pulse-ember { animation: pulse-ember 2s infinite; }
+
+/* --- FOOTER --- */
+.footer {
+    background-color: var(--color-costilla); /* Footer Marrón Tierra */
+    padding: 70px 0 20px;
+    border-top: 4px solid var(--color-fuego-ambar); /* Borde superior Ámbar */
+}
+
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+
+.footer-title { font-size: 1.3rem; margin-bottom: 20px; color: var(--color-fuego-ambar); }
+.footer-col p { color: #D7CCC8; margin-bottom: 10px; }
+
+.link-ember { color: var(--color-fuego-ambar); font-weight: 600; }
+.social-icon { margin-right: 15px; color: var(--color-sal); font-weight: 500; }
+.social-icon:hover { color: var(--color-fuego-ambar); }
+
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem; }
+
+/* --- RESPONSIVE & ANIMACIONES --- */
+.fade-in { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 3rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+    
+    .mobile-toggle { display: block; z-index: 1001; }
+    .nav-menu {
+        position: fixed; left: -100%; top: 0;
+        flex-direction: column; width: 100%; height: 100vh;
+        background: var(--color-hierro);
+        justify-content: center; transition: 0.3s;
+    }
+    .nav-menu.active { left: 0; }
+    .mobile-toggle.active .bar:nth-child(2) { opacity: 0; }
+    .mobile-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .mobile-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
